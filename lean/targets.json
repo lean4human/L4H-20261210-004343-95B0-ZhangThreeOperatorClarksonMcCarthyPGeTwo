@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-004343-95B0-ZhangThreeOperatorClarksonMcCarthyPGeTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Zhang’s Conjecture 2.3 proposes the following inequality for Schatten operators when $2\\le p<\\infty$. Does it hold for every finite complex square matrix triple $A,B,C\\in M_n(\\mathbb C)$ of the same size, for every natural dimension $n$ and real $p\\ge 2$?\n\n$$\\|A+B+C\\|_p^p+\\|A\\|_p^p+\\|B\\|_p^p+\\|C\\|_p^p\\le \\frac{3^{p-1}+1}{2^p}\\bigl(\\|A+B\\|_p^p+\\|B+C\\|_p^p+\\|C+A\\|_p^p\\bigr).$$",
+          "title": "Zhang’s three-operator Clarkson–McCarthy conjecture for finite complex matrices (Conjecture 2.3, p ≥ 2)",
+          "value": "The conjectured coefficient is attained when all three inputs equal the same nonzero matrix. The question asks whether it bounds the corresponding ratio for all finite complex matrix triples."
+        },
+        "zh": {
+          "statement": "Zhang 的猜想 2.3 提出如下 Schatten 算子不等式，指数范围为 $2\\le p<\\infty$。对于任意自然数阶数 $n$、任意实数 $p\\ge 2$ 以及任意同阶复方阵 $A,B,C\\in M_n(\\mathbb C)$，该不等式是否成立？\n\n$$\\|A+B+C\\|_p^p+\\|A\\|_p^p+\\|B\\|_p^p+\\|C\\|_p^p\\le \\frac{3^{p-1}+1}{2^p}\\bigl(\\|A+B\\|_p^p+\\|B+C\\|_p^p+\\|C+A\\|_p^p\\bigr).$$",
+          "title": "Zhang 三算子 Clarkson–McCarthy 猜想（猜想 2.3，有限复方阵，p ≥ 2）",
+          "value": "三个输入等于同一个非零矩阵时可达到猜想中的系数。本题考察该系数是否对所有有限复矩阵三元组给出相应比值的上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Teng Zhang"
+        ],
+        "locator": "arXiv:2410.21961v4, §2.1, p. 9, Conjecture 2.3, first displayed inequality for 2 ≤ p < ∞. Schatten classes, singular values and finite complex matrices are defined on pp. 1–2.",
+        "path": "README.md",
+        "prior_credit": "Teng Zhang states Conjecture 2.3 in the cited version and derives a weaker bound with coefficient 3^(p/2−1) from Theorem 1.8. TrureTuring’s fixed Lean declaration D5.S3.Quantum.Matrix.ZhangThreeOperatorClarksonRefutation.result refutes the universal finite-matrix inequality for p ≥ 2 via a 2 × 2 counterexample at p = 9/4.",
+        "revision": "d00d8019e1b8aa7fb9cc41a058ffaeec18421bf3",
+        "sha256": "056644074541470b3ad232c3a3709f5b123a603a1cfe17665fb0bff535a6c3eb"
+      },
+      "state": "preparing",
+      "target_digest": "c80dcdf5b2349bf3bfa081ff6d3cdf9081a26a4cae2f5e2933e55b18d7f764da"
+    }
+  }
 }
