@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty matrix case allowed by Lean contributes only equality through the empty sum. Zero and singular matrices of positive size are included.",
+      "clause": "quantified-finite-domain",
+      "conclusion": "Each triple at each admissible exponent is subject to the same upper-bound comparison in the first displayed inequality of Conjecture 2.3.",
+      "definitions": "Matrix (Fin n) (Fin n) ℂ is the space of n by n complex matrices, corresponding to the paper's M_N notation with N set to n.",
+      "dependencies": "Size and entry types come from Mathlib. A square matrix extends by zero on the orthogonal complement of the first n coordinates in ℓ², preserving its singular values up to added zeros.",
+      "hypotheses": "The real type gives finite p, and 2 ≤ p includes the endpoint two. Common matrix size makes every sum defined. Arbitrary matrices are admissible.",
+      "nonvacuity": "For n = 1 and p = 2, any triple of complex scalars gives a valid input. The domain also contains dimension two and the exponent 9/4.",
+      "quantifiers": "The leading forall binds every real p, and its implication restricts to p ≥ 2. The inner forall binds each n and every independently chosen matrix triple of size n.",
+      "scope_and_credit": "The quantified finite instances specialize Teng Zhang's upper inequality. The p range below two belongs to the separate reverse statement in the same conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the zero matrix all contributions vanish. For n = 0 the sum is empty, and for p = 2 the sum equals the trace of Xᴴ X.",
+      "clause": "schatten-power-definition",
+      "conclusion": "The Lean helper returns the sum of s_j(X)^p, exactly the p-th power of the paper's Schatten p-norm on finite matrices, with each singular value counted according to multiplicity.",
+      "definitions": "The Hermitian certificate applied to Xᴴ is for Xᴴ X. Its square-root eigenvalues are the singular values, enumerated once per Fin n index, retaining multiplicity. The finite sum is independent of their order.",
+      "dependencies": "Mathlib provides Hermitian eigenvalues, square roots and real exponentiation. The fixed upstream module uses the same Gram-matrix representation of singular values behind its positive-p power identity.",
+      "hypotheses": "The Gram matrix is positive semidefinite for all X. The target hypothesis ensures p is positive, so zero singular values contribute zero and zero extension preserves the sum.",
+      "nonvacuity": "For a one-by-one identity matrix there is one singular value equal to one and the helper has value one at every admissible exponent.",
+      "quantifiers": "The helper is defined for each dimension n, each complex square matrix X and each real p. Every use in the target fixes a p ≥ 2.",
+      "scope_and_credit": "The convention is the singular-value definition printed on pp. 1–2 of Zhang's paper. Lean sums powers directly and corresponds to the p-th power of the norm.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At p = 2 the factor is one and both sides agree by tracing (2.1). Equal nonzero inputs give equality for every p ≥ 2 by homogeneity.",
+      "clause": "displayed-upper-bound",
+      "conclusion": "Lean places the four terms for A+B+C, A, B and C on the left of ≤. It multiplies all three pairwise-sum terms on the right by (3^(p−1)+1)/2^p.",
+      "definitions": "The p subscript on each norm and the p superscript on the resulting real value correspond to the single helper argument p after the power is expressed by a singular-value sum.",
+      "dependencies": "The target uses only the Schatten power helper, real arithmetic and matrix addition. The paper's weaker estimate and the prior Lean refutation supply separate contextual results.",
+      "hypotheses": "Every matrix occurring in the seven terms has size n by n. The coefficient is defined because 2 raised to a real exponent is strictly positive.",
+      "nonvacuity": "At p = 9/4 the registered two-dimensional witness strictly violates the displayed comparison. This is an admissible instance and refutes the universal target.",
+      "quantifiers": "The inequality is asserted for every p ≥ 2 and every finite complex triple of common square size, using that same exponent for all seven powers.",
+      "scope_and_credit": "This is Zhang's §2.1, p. 9 upper bound with its original coefficient and comparison direction. The finite-matrix disproof is credited to the pinned TrureTuring declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a9b43d1c4138317884b76e28a401f9c581e543d88bc45462fdd34b15a4d35608",
+  "repository": "lean4human/L4H-20261210-004343-95B0-ZhangThreeOperatorClarksonMcCarthyPGeTwo",
+  "reviewer_operation": "site-review-PvboojsCIBQ9ADqUJq7IGSsuiFhaC0YGd7_zPtvdy-Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The three anchors cover the whole frozen obligation: the quantified domain, the Schatten power definition and the displayed upper bound. In arXiv:2410.21961v4, pp. 1–2 define the norm and the finite matrices, and §2.1, p. 9 gives the first inequality of Conjecture 2.3. The paper mentions finite-rank density on p. 2, and zero extension realizes the finite-matrix formulation, preserving every displayed power. The separate reversed inequality on 0 < p ≤ 2 is background in the frozen assumptions. Equation (2.1) accounts for the shared equality at p = 2. The paper's weaker estimate and equal-input observation are context for the stated universal comparison.",
+  "source_digest": "056644074541470b3ad232c3a3709f5b123a603a1cfe17665fb0bff535a6c3eb",
+  "target_id": "proposition"
+}

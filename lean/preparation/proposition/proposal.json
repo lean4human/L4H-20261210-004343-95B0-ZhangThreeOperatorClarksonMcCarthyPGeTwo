@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Zhang’s Conjecture 2.3 proposes the following inequality for Schatten operators when $2\\le p<\\infty$. Does it hold for every finite complex square matrix triple $A,B,C\\in M_n(\\mathbb C)$ of the same size, for every natural dimension $n$ and real $p\\ge 2$?",
+      "id": "quantified-finite-domain",
+      "lean_fragment": "  ∀ p : ℝ, 2 ≤ p → ∀ (n : ℕ) (a b c : Matrix (Fin n) (Fin n) ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $X\\in M_n(\\mathbb C)$, let $s_1(X),\\ldots,s_n(X)$ be the singular values of $X$, counted with multiplicity, so that $\\|X\\|_p^p=\\sum_{j=1}^n s_j(X)^p$.",
+      "id": "schatten-power-definition",
+      "lean_fragment": "noncomputable def ZhangThreeOperatorClarkson.schattenPower {n : ℕ}\n    (A : Matrix (Fin n) (Fin n) ℂ) (p : ℝ) : ℝ :=\n  ∑ i : Fin n, (Real.sqrt ((isHermitian_mul_conjTranspose_self Aᴴ).eigenvalues i)) ^ p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\|A+B+C\\|_p^p+\\|A\\|_p^p+\\|B\\|_p^p+\\|C\\|_p^p\\le \\frac{3^{p-1}+1}{2^p}\\bigl(\\|A+B\\|_p^p+\\|B+C\\|_p^p+\\|C+A\\|_p^p\\bigr).$$",
+      "id": "displayed-upper-bound",
+      "lean_fragment": "    ZhangThreeOperatorClarkson.schattenPower (a + b + c) p +\n      ZhangThreeOperatorClarkson.schattenPower a p +\n      ZhangThreeOperatorClarkson.schattenPower b p +\n      ZhangThreeOperatorClarkson.schattenPower c p ≤\n    ((3 : ℝ) ^ (p - 1) + 1) / (2 : ℝ) ^ p *\n      (ZhangThreeOperatorClarkson.schattenPower (a + b) p +\n        ZhangThreeOperatorClarkson.schattenPower (b + c) p +\n        ZhangThreeOperatorClarkson.schattenPower (c + a) p)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d00d8019e1b8aa7fb9cc41a058ffaeec18421bf3",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition states the p ≥ 2 comparison for all finite complex square matrices of a common size, using the sum of singular-value powers. The registered TrureTuring counterexample at p = 9/4 and dimension two refutes this universal statement.",
+      "credit": "Teng Zhang posed Conjecture 2.3 in the cited arXiv version and recorded a weaker bound from Theorem 1.8. TrureTuring supplied the finite-matrix refutation in the pinned Lean declaration.",
+      "motivation": "Zhang asks whether the Schatten powers of the total sum and the three inputs are bounded by a specified multiple of the sum of the three pairwise Schatten powers. The coefficient is attained when the three matrices coincide and are nonzero.",
+      "statement": "Zhang’s Conjecture 2.3 proposes the following inequality for Schatten operators when $2\\le p<\\infty$. Does it hold for every finite complex square matrix triple $A,B,C\\in M_n(\\mathbb C)$ of the same size, for every natural dimension $n$ and real $p\\ge 2$?\n\n$$\\|A+B+C\\|_p^p+\\|A\\|_p^p+\\|B\\|_p^p+\\|C\\|_p^p\\le \\frac{3^{p-1}+1}{2^p}\\bigl(\\|A+B\\|_p^p+\\|B+C\\|_p^p+\\|C+A\\|_p^p\\bigr).$$",
+      "title": "Zhang’s three-operator Clarkson–McCarthy conjecture for finite complex matrices (Conjecture 2.3, p ≥ 2)"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题用奇异值的 p 次幂求和，陈述了 p ≥ 2 时对任意同阶有限复方阵的比较。TrureTuring 已登记的二阶反例取 p = 9/4，否证该全称命题。",
+      "credit": "Teng Zhang 在所引 arXiv 版本中提出猜想 2.3，并由定理 1.8 导出较弱的估计。TrureTuring 在固定版本的 Lean 声明中给出有限矩阵否证。",
+      "motivation": "Zhang 询问总和及三个输入的 Schatten 范数的 p 次幂之和，是否由三个两两和的对应幂之和乘以指定系数控制。三个矩阵相等且非零时，两边达到等号。",
+      "statement": "Zhang 的猜想 2.3 提出如下 Schatten 算子不等式，指数范围为 $2\\le p<\\infty$。对于任意自然数阶数 $n$、任意实数 $p\\ge 2$ 以及任意同阶复方阵 $A,B,C\\in M_n(\\mathbb C)$，该不等式是否成立？\n\n$$\\|A+B+C\\|_p^p+\\|A\\|_p^p+\\|B\\|_p^p+\\|C\\|_p^p\\le \\frac{3^{p-1}+1}{2^p}\\bigl(\\|A+B\\|_p^p+\\|B+C\\|_p^p+\\|C+A\\|_p^p\\bigr).$$",
+      "title": "Zhang 三算子 Clarkson–McCarthy 猜想（猜想 2.3，有限复方阵，p ≥ 2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-004343-95B0-ZhangThreeOperatorClarksonMcCarthyPGeTwo",
+  "review_scope": {
+    "boundary_cases": "At p = 2 the coefficient is one and tracing the Euler identity (2.1) gives equality. At n = 0 the empty sums give equality. Zero singular values contribute zero throughout p ≥ 2.",
+    "correspondence": {
+      "conclusion": "The four Schatten powers of A+B+C, A, B and C have sum at most (3^(p−1)+1)/2^p times the sum of the powers of A+B, B+C and C+A.",
+      "correspondence": "Every indexed summand in the Lean helper is the p-th power of one singular value. Substituting the helper for each occurrence of the Schatten p-norm raised to p gives the frozen inequality term for term.",
+      "definitions": "Pages 1–2 define the Schatten p-norm by singular values counted with multiplicity and introduce finite square complex matrices. The frozen sum uses square roots of eigenvalues of Xᴴ X.",
+      "hypotheses": "Fix any real p ≥ 2 and any natural dimension n. Choose A, B and C independently in the space of n by n complex matrices.",
+      "reviewer": "site-review-PvboojsCIBQ9ADqUJq7IGSsuiFhaC0YGd7_zPtvdy-Y",
+      "scope": "The frozen target is the finite-matrix specialization of the first inequality. Zero extension realizes every finite instance in the paper's domain. The reverse branch on 0 < p ≤ 2 is a distinct assertion.",
+      "source_statement": "Zhang's arXiv:2410.21961v4, §2.1, p. 9, Conjecture 2.3, first display, gives the upper bound for triples of Schatten operators and each finite real p ≥ 2."
+    },
+    "dependencies": "The target imports Mathlib for complex matrices, Hermitian eigenvalues, real powers and finite sums. The pinned refutation uses a Schatten power identity valid at every positive p, which follows here from p ≥ 2.",
+    "domains": "The exponent and comparison are real, and Fin n indexes the rows and columns of each arbitrary complex matrix. Finite square matrices extend by zero to finite-rank operators on ℓ².",
+    "nonvacuity": "The exponent range contains real exponents above two, and for n ≥ 1 the domain contains every nonzero triple with A = B = C. The registered witness uses n = 2 and p = 9/4.",
+    "preparer": "site-publication-d00d8019e1b8aa7fb9cc41a058ffaeec18421bf3",
+    "reviewer": "site-review-PvboojsCIBQ9ADqUJq7IGSsuiFhaC0YGd7_zPtvdy-Y",
+    "source_sha256": "056644074541470b3ad232c3a3709f5b123a603a1cfe17665fb0bff535a6c3eb",
+    "target_digest": "c80dcdf5b2349bf3bfa081ff6d3cdf9081a26a4cae2f5e2933e55b18d7f764da"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Teng Zhang"
+    ],
+    "locator": "arXiv:2410.21961v4, §2.1, p. 9, Conjecture 2.3, first displayed inequality for 2 ≤ p < ∞. Schatten classes, singular values and finite complex matrices are defined on pp. 1–2.",
+    "path": "README.md",
+    "prior_credit": "Teng Zhang states Conjecture 2.3 in the cited version and derives a weaker bound with coefficient 3^(p/2−1) from Theorem 1.8. TrureTuring’s fixed Lean declaration D5.S3.Quantum.Matrix.ZhangThreeOperatorClarksonRefutation.result refutes the universal finite-matrix inequality for p ≥ 2 via a 2 × 2 counterexample at p = 9/4.",
+    "revision": "d00d8019e1b8aa7fb9cc41a058ffaeec18421bf3",
+    "sha256": "056644074541470b3ad232c3a3709f5b123a603a1cfe17665fb0bff535a6c3eb"
+  },
+  "source_digest": "056644074541470b3ad232c3a3709f5b123a603a1cfe17665fb0bff535a6c3eb",
+  "sources": {
+    "README.md": {
+      "sha256": "056644074541470b3ad232c3a3709f5b123a603a1cfe17665fb0bff535a6c3eb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators\n\n/-- The sum of the p-th powers of the singular values of a complex matrix. -/\nnoncomputable def ZhangThreeOperatorClarkson.schattenPower {n : ℕ}\n    (A : Matrix (Fin n) (Fin n) ℂ) (p : ℝ) : ℝ :=\n  ∑ i : Fin n, (Real.sqrt ((isHermitian_mul_conjTranspose_self Aᴴ).eigenvalues i)) ^ p\n\n/-- Conjecture 2.3 for finite complex square matrices and real p at least two. -/\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℝ, 2 ≤ p → ∀ (n : ℕ) (a b c : Matrix (Fin n) (Fin n) ℂ),\n    ZhangThreeOperatorClarkson.schattenPower (a + b + c) p +\n      ZhangThreeOperatorClarkson.schattenPower a p +\n      ZhangThreeOperatorClarkson.schattenPower b p +\n      ZhangThreeOperatorClarkson.schattenPower c p ≤\n    ((3 : ℝ) ^ (p - 1) + 1) / (2 : ℝ) ^ p *\n      (ZhangThreeOperatorClarkson.schattenPower (a + b) p +\n        ZhangThreeOperatorClarkson.schattenPower (b + c) p +\n        ZhangThreeOperatorClarkson.schattenPower (c + a) p)\n",
+    "state": "preparing",
+    "target_digest": "c80dcdf5b2349bf3bfa081ff6d3cdf9081a26a4cae2f5e2933e55b18d7f764da"
+  },
+  "target_id": "proposition"
+}
